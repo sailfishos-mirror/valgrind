@@ -7,13 +7,23 @@ The following bugs have been fixed or resolved on this branch.
 
 523067  Valgrind dsymutil Command Injection via Crafted Library Path`
 523068  Valgrind PDB File Search Command Injection via Crafted PE Path
+527435  Add "target valgrind" wrapper
 528086  prctl(PR_GET_AUXV) returns the tool's auxv instead of the client's
 528432  Path Traversal in valgrind-di-server
-
 
 To see details of a given bug, visit
   https://bugs.kde.org/show_bug.cgi?id=XXXXXX
 where XXXXXX is the bug number as listed above.
+
+
+* A new Python script, valgrind-vgdb.py, provides the GDB command
+  "target valgrind", which simplifies starting Valgrind from GDB
+  and accepts Valgrind options.  Packagers are encouraged to install
+  the script into their GDB package's startup directory using
+  --with-gdbinit-dir=DIR, making the command available automatically.
+  Installation is disabled by default. If GDB was configured with
+  --with-system-gdbinit-dir=DIR, use the same directory when configuring
+  Valgrind  --with-gdbinit-dir=DIR.
 
 
 Release 3.28.0 (23 Oct 2026)
