@@ -4,12 +4,14 @@ Branch 3.28
 The following bugs have been fixed or resolved on this branch.
 
 380202  Assertion failure for cache line size on aarch64 (cls == 32)
+398569  invalid reads reported in libarmmem memcmp when using strings
 523067  Valgrind dsymutil Command Injection via Crafted Library Path`
 523068  Valgrind PDB File Search Command Injection via Crafted PE Path
 527435  Add "target valgrind" wrapper
 527905  fb_test_i386 fails to build on i686
 528086  prctl(PR_GET_AUXV) returns the tool's auxv instead of the client's
 528432  Path Traversal in valgrind-di-server
+
 
 To see details of a given bug, visit
   https://bugs.kde.org/show_bug.cgi?id=XXXXXX
@@ -71,13 +73,15 @@ for nanoMIPS/Linux. macOS is supported up to version 13 Ventura (amd64 only).
 
 * The Linux Test Project (LTP) v20260930 was integrated.
 
+* illumos: added syscall wrappers for close_range and spawn(2). 
+
 * ==================== TOOL CHANGES ===================
 
 * The massif ms_print script used to view results as text has a new
   --peak-only option. This is intended for use in Continuous Integration
   systems, making peak memory usage easier to parse.
 
-* ==================== FIXED BUGS ====================
+* ==================== FIXED BUGS =====================
 
 The following bugs have been fixed or resolved.  Note that "n-i-bz"
 stands for "not in bugzilla" -- that is, a bug that was reported to us
