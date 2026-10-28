@@ -1,13 +1,12 @@
-Branch 3.27
+Branch 3.28
 ~~~~~~~~~~~
-
-* ==================== FIXED BUGS ====================
 
 The following bugs have been fixed or resolved on this branch.
 
 523067  Valgrind dsymutil Command Injection via Crafted Library Path`
 523068  Valgrind PDB File Search Command Injection via Crafted PE Path
 527435  Add "target valgrind" wrapper
+527905  fb_test_i386 fails to build on i686
 528086  prctl(PR_GET_AUXV) returns the tool's auxv instead of the client's
 528432  Path Traversal in valgrind-di-server
 
