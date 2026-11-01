@@ -10,6 +10,7 @@ The following bugs have been fixed or resolved on this branch.
 527435  Add "target valgrind" wrapper
 527905  fb_test_i386 fails to build on i686
 528086  prctl(PR_GET_AUXV) returns the tool's auxv instead of the client's
+528176  drd/tests/pth_detached3 crashes with glibc 2.43
 528276  In Solaris 11.4, socketpair passed two descriptors as argument
         and not as an array of ints
 528432  Path Traversal in valgrind-di-server
