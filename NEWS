@@ -5,6 +5,9 @@ Branch 3.27
 
 The following bugs have been fixed or resolved on this branch.
 
+528432  Path Traversal in valgrind-di-server
+
+
 To see details of a given bug, visit
   https://bugs.kde.org/show_bug.cgi?id=XXXXXX
 where XXXXXX is the bug number as listed above.
