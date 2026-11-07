@@ -5,6 +5,7 @@ Branch 3.27
 
 The following bugs have been fixed or resolved on this branch.
 
+523067  Valgrind dsymutil Command Injection via Crafted Library Path`
 528432  Path Traversal in valgrind-di-server
 
 
