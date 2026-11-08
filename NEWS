@@ -7,6 +7,7 @@ The following bugs have been fixed or resolved on this branch.
 
 523067  Valgrind dsymutil Command Injection via Crafted Library Path`
 523068  Valgrind PDB File Search Command Injection via Crafted PE Path
+528086  prctl(PR_GET_AUXV) returns the tool's auxv instead of the client's
 528432  Path Traversal in valgrind-di-server
 
 
