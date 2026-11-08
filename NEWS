@@ -11,6 +11,7 @@ The following bugs have been fixed or resolved on this branch.
 527905  fb_test_i386 fails to build on i686
 528086  prctl(PR_GET_AUXV) returns the tool's auxv instead of the client's
 528432  Path Traversal in valgrind-di-server
+528534  Solaris: allow missing RW PR_LOADs in ML_(read_elf_object)
 
 
 To see details of a given bug, visit
