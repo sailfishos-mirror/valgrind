@@ -14,6 +14,7 @@ The following bugs have been fixed or resolved on this branch.
         and not as an array of ints
 528432  Path Traversal in valgrind-di-server
 528534  Solaris: allow missing RW PR_LOADs in ML_(read_elf_object)
+528632  Solaris: match file_buffer_malloc suppression for 64-bit libc
 
 
 To see details of a given bug, visit
