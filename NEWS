@@ -16,6 +16,7 @@ The following bugs have been fixed or resolved on this branch.
 528534  Solaris: allow missing RW PR_LOADs in ML_(read_elf_object)
 528632  Solaris: match file_buffer_malloc suppression for 64-bit libc
 528741  FreeBSD: add support for sysarch 130 (AMD64_GET_GSBASE)
+529369  Darwin: fix posix_spawn syscall wrapper
 
 
 To see details of a given bug, visit
