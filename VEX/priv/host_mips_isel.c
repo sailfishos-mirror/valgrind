@@ -1089,6 +1089,7 @@ static HReg iselWordExpr_R_wrk(ISelEnv * env, IRExpr * e)
              || e->Iex.Binop.op == Iop_CmpLT32U
              || e->Iex.Binop.op == Iop_CmpLT64U
              || e->Iex.Binop.op == Iop_CmpLE32U
+             || e->Iex.Binop.op == Iop_CmpLE64U
              || e->Iex.Binop.op == Iop_CmpLE32S
              || e->Iex.Binop.op == Iop_CmpLE64S
              || e->Iex.Binop.op == Iop_CmpLT64S
@@ -1141,6 +1142,10 @@ static HReg iselWordExpr_R_wrk(ISelEnv * env, IRExpr * e)
                case Iop_CmpLE32U:
                   cc = MIPScc_LS;
                   size32 = True;
+                  break;
+               case Iop_CmpLE64U:
+                  cc = MIPScc_LS;
+                  size32 = False;
                   break;
                case Iop_CmpLE32S:
                   cc = MIPScc_LE;
