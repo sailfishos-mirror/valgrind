@@ -3,6 +3,7 @@ Branch 3.28
 
 The following bugs have been fixed or resolved on this branch.
 
+380202  Assertion failure for cache line size on aarch64 (cls == 32)
 523067  Valgrind dsymutil Command Injection via Crafted Library Path`
 523068  Valgrind PDB File Search Command Injection via Crafted PE Path
 527435  Add "target valgrind" wrapper
