@@ -413,6 +413,7 @@ EXTRA_DIST = \
 	stpncpy.vgtest stpncpy.stderr.exp \
 	strchr.stderr.exp strchr.stderr.exp2 strchr.stderr.exp3 strchr.vgtest \
 	str_tester.vgtest \
+	str_undef_tail.stderr.exp str_undef_tail.vgtest \
 	supp-dir.vgtest supp-dir.stderr.exp \
 	supp_unknown.stderr.exp supp_unknown.vgtest supp_unknown.supp \
 	supp_unknown.stderr.exp-kfail \
@@ -567,6 +568,7 @@ check_PROGRAMS = \
 	static_malloc sigkill \
 	strchr \
 	str_tester \
+	str_undef_tail \
 	supp_unknown supp1 supp2 suppfree \
 	test-plo \
 	trivialleak \
@@ -801,6 +803,7 @@ posix_memalign_CFLAGS	= ${AM_CFLAGS}
 endif
 
 memcmptest_CFLAGS	= $(AM_CFLAGS) -fno-builtin-memcmp
+str_undef_tail_CFLAGS	= $(AM_CFLAGS) -fno-builtin
 
 mismatches_SOURCES	= mismatches.cpp
 mismatches_CXXFLAGS	= $(AM_CXXFLAGS) @FLAG_W_NO_MISMATCHED_NEW_DELETE@

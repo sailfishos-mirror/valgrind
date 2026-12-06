@@ -1027,6 +1027,7 @@
 /memcheck/tests/stpncpy
 /memcheck/tests/strchr
 /memcheck/tests/str_tester
+/memcheck/tests/str_undef_tail
 /memcheck/tests/supp1
 /memcheck/tests/supp2
 /memcheck/tests/suppfree
