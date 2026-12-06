@@ -5,6 +5,8 @@ Branch 3.28.x
 
 The following bugs have been fixed or resolved on this branch.
 
+529975  String function replacements report false positives when built
+        with GCC 15 at -O3
 530351  Valgrind crashes in hidden calls on power10 pc-relative code
 
 
