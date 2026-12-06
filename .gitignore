@@ -1139,6 +1139,7 @@
 /memcheck/tests/arm64/Makefile
 /memcheck/tests/arm64/Makefile.in
 /memcheck/tests/arm64/bug484935
+/memcheck/tests/arm64/partial_defined_arm64
 
 # /memcheck/tests/arm64-linux/
 /memcheck/tests/arm64-linux/.deps
