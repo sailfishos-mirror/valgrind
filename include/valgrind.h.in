@@ -3309,6 +3309,14 @@ typedef
 /* These CALL_FN_ macros assume that on ppc64-linux, sizeof(unsigned
    long) == 8. */
 
+/* On ppc64le ELFv2, r2 (TOC pointer) may or may not be preserved
+   across calls depending on whether PCREL mode is in use.  Rather
+   than relying on the input operand register surviving the call, we
+   save and restore r2 through _argvec[0] in C, which is volatile
+   stack memory and survives regardless of compiler register choices. */
+#define VALGRIND_RESTORE_TOC_FROM(_av)                            \
+      __asm__ volatile("ld 2,%0" : : "m"((_av)[0]) : "r2");
+
 #define CALL_FN_W_v(lval, orig)                                   \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -3320,18 +3328,17 @@ typedef
       __asm__ volatile(                                           \
          VALGRIND_ALIGN_STACK                                     \
          "mr 12,%1\n\t"                                           \
-         "std 2,-16(12)\n\t"  /* save tocptr */                   \
+         "std 2,-16(12)\n\t"  /* save tocptr to _argvec[0] */     \
          "ld   2,-8(12)\n\t"  /* use nraddr's tocptr */           \
          "ld  12, 0(12)\n\t"  /* target->r12 */                   \
          VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R12                  \
-         "mr 12,%1\n\t"                                           \
          "mr %0,3\n\t"                                            \
-         "ld 2,-16(12)\n\t" /* restore tocptr */                  \
          VALGRIND_RESTORE_STACK                                   \
          : /*out*/   "=r" (_res)                                  \
          : /*in*/    "r" (&_argvec[2])                            \
          : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28"   \
       );                                                          \
+      VALGRIND_RESTORE_TOC_FROM(_argvec)                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
 
@@ -3352,14 +3359,13 @@ typedef
          "ld   3, 8(12)\n\t"  /* arg1->r3 */                      \
          "ld  12, 0(12)\n\t"  /* target->r12 */                   \
          VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R12                  \
-         "mr 12,%1\n\t"                                           \
          "mr %0,3\n\t"                                            \
-         "ld 2,-16(12)\n\t" /* restore tocptr */                  \
          VALGRIND_RESTORE_STACK                                   \
          : /*out*/   "=r" (_res)                                  \
          : /*in*/    "r" (&_argvec[2])                            \
          : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28"   \
       );                                                          \
+      VALGRIND_RESTORE_TOC_FROM(_argvec)                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
 
@@ -3382,14 +3388,13 @@ typedef
          "ld   4, 16(12)\n\t" /* arg2->r4 */                      \
          "ld  12, 0(12)\n\t"  /* target->r12 */                   \
          VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R12                  \
-         "mr 12,%1\n\t"                                           \
          "mr %0,3\n\t"                                            \
-         "ld 2,-16(12)\n\t" /* restore tocptr */                  \
          VALGRIND_RESTORE_STACK                                   \
          : /*out*/   "=r" (_res)                                  \
          : /*in*/    "r" (&_argvec[2])                            \
          : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28"   \
       );                                                          \
+      VALGRIND_RESTORE_TOC_FROM(_argvec)                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
 
@@ -3414,14 +3419,13 @@ typedef
          "ld   5, 24(12)\n\t" /* arg3->r5 */                      \
          "ld  12, 0(12)\n\t"  /* target->r12 */                   \
          VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R12                  \
-         "mr 12,%1\n\t"                                           \
          "mr %0,3\n\t"                                            \
-         "ld 2,-16(12)\n\t" /* restore tocptr */                  \
          VALGRIND_RESTORE_STACK                                   \
          : /*out*/   "=r" (_res)                                  \
          : /*in*/    "r" (&_argvec[2])                            \
          : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28"   \
       );                                                          \
+      VALGRIND_RESTORE_TOC_FROM(_argvec)                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
 
@@ -3448,14 +3452,13 @@ typedef
          "ld   6, 32(12)\n\t" /* arg4->r6 */                      \
          "ld  12, 0(12)\n\t"  /* target->r12 */                   \
          VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R12                  \
-         "mr 12,%1\n\t"                                           \
          "mr %0,3\n\t"                                            \
-         "ld 2,-16(12)\n\t" /* restore tocptr */                  \
          VALGRIND_RESTORE_STACK                                   \
          : /*out*/   "=r" (_res)                                  \
          : /*in*/    "r" (&_argvec[2])                            \
          : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28"   \
       );                                                          \
+      VALGRIND_RESTORE_TOC_FROM(_argvec)                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
 
@@ -3484,14 +3487,13 @@ typedef
          "ld   7, 40(12)\n\t" /* arg5->r7 */                      \
          "ld  12, 0(12)\n\t"  /* target->r12 */                   \
          VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R12                  \
-         "mr 12,%1\n\t"                                           \
          "mr %0,3\n\t"                                            \
-         "ld 2,-16(12)\n\t" /* restore tocptr */                  \
          VALGRIND_RESTORE_STACK                                   \
          : /*out*/   "=r" (_res)                                  \
          : /*in*/    "r" (&_argvec[2])                            \
          : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28"   \
       );                                                          \
+      VALGRIND_RESTORE_TOC_FROM(_argvec)                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
 
@@ -3522,14 +3524,13 @@ typedef
          "ld   8, 48(12)\n\t" /* arg6->r8 */                      \
          "ld  12, 0(12)\n\t"  /* target->r12 */                   \
          VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R12                  \
-         "mr 12,%1\n\t"                                           \
          "mr %0,3\n\t"                                            \
-         "ld 2,-16(12)\n\t" /* restore tocptr */                  \
          VALGRIND_RESTORE_STACK                                   \
          : /*out*/   "=r" (_res)                                  \
          : /*in*/    "r" (&_argvec[2])                            \
          : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28"   \
       );                                                          \
+      VALGRIND_RESTORE_TOC_FROM(_argvec)                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
 
@@ -3563,14 +3564,13 @@ typedef
          "ld   9, 56(12)\n\t" /* arg7->r9 */                      \
          "ld  12, 0(12)\n\t"  /* target->r12 */                   \
          VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R12                  \
-         "mr 12,%1\n\t"                                           \
          "mr %0,3\n\t"                                            \
-         "ld 2,-16(12)\n\t" /* restore tocptr */                  \
          VALGRIND_RESTORE_STACK                                   \
          : /*out*/   "=r" (_res)                                  \
          : /*in*/    "r" (&_argvec[2])                            \
          : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28"   \
       );                                                          \
+      VALGRIND_RESTORE_TOC_FROM(_argvec)                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
 
@@ -3606,14 +3606,13 @@ typedef
          "ld  10, 64(12)\n\t" /* arg8->r10 */                     \
          "ld  12, 0(12)\n\t"  /* target->r12 */                   \
          VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R12                  \
-         "mr 12,%1\n\t"                                           \
          "mr %0,3\n\t"                                            \
-         "ld 2,-16(12)\n\t" /* restore tocptr */                  \
          VALGRIND_RESTORE_STACK                                   \
          : /*out*/   "=r" (_res)                                  \
          : /*in*/    "r" (&_argvec[2])                            \
          : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28"   \
       );                                                          \
+      VALGRIND_RESTORE_TOC_FROM(_argvec)                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
 
@@ -3655,14 +3654,13 @@ typedef
          "ld  10, 64(12)\n\t" /* arg8->r10 */                     \
          "ld  12, 0(12)\n\t"  /* target->r12 */                   \
          VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R12                  \
-         "mr 12,%1\n\t"                                           \
          "mr %0,3\n\t"                                            \
-         "ld 2,-16(12)\n\t" /* restore tocptr */                  \
          VALGRIND_RESTORE_STACK                                   \
          : /*out*/   "=r" (_res)                                  \
          : /*in*/    "r" (&_argvec[2])                            \
          : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28"   \
       );                                                          \
+      VALGRIND_RESTORE_TOC_FROM(_argvec)                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
 
@@ -3708,14 +3706,13 @@ typedef
          "ld  10, 64(12)\n\t" /* arg8->r10 */                     \
          "ld  12, 0(12)\n\t"  /* target->r12 */                   \
          VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R12                  \
-         "mr 12,%1\n\t"                                           \
          "mr %0,3\n\t"                                            \
-         "ld 2,-16(12)\n\t" /* restore tocptr */                  \
          VALGRIND_RESTORE_STACK                                   \
          : /*out*/   "=r" (_res)                                  \
          : /*in*/    "r" (&_argvec[2])                            \
          : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28"   \
       );                                                          \
+      VALGRIND_RESTORE_TOC_FROM(_argvec)                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
 
@@ -3765,14 +3762,13 @@ typedef
          "ld  10, 64(12)\n\t" /* arg8->r10 */                     \
          "ld  12, 0(12)\n\t"  /* target->r12 */                   \
          VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R12                  \
-         "mr 12,%1\n\t"                                           \
          "mr %0,3\n\t"                                            \
-         "ld 2,-16(12)\n\t" /* restore tocptr */                  \
          VALGRIND_RESTORE_STACK                                   \
          : /*out*/   "=r" (_res)                                  \
          : /*in*/    "r" (&_argvec[2])                            \
          : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28"   \
       );                                                          \
+      VALGRIND_RESTORE_TOC_FROM(_argvec)                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
 
@@ -3826,14 +3822,13 @@ typedef
          "ld  10, 64(12)\n\t" /* arg8->r10 */                     \
          "ld  12, 0(12)\n\t"  /* target->r12 */                   \
          VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R12                  \
-         "mr 12,%1\n\t"                                           \
          "mr %0,3\n\t"                                            \
-         "ld 2,-16(12)\n\t" /* restore tocptr */                  \
          VALGRIND_RESTORE_STACK                                   \
          : /*out*/   "=r" (_res)                                  \
          : /*in*/    "r" (&_argvec[2])                            \
          : /*trash*/ "cc", "memory", __CALLER_SAVED_REGS, "r28"   \
       );                                                          \
+      VALGRIND_RESTORE_TOC_FROM(_argvec)                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
 
