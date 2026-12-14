@@ -3315,7 +3315,7 @@ typedef
    save and restore r2 through _argvec[0] in C, which is volatile
    stack memory and survives regardless of compiler register choices. */
 #define VALGRIND_RESTORE_TOC_FROM(_av)                            \
-      __asm__ volatile("ld 2,%0" : : "m"((_av)[0]) : "r2");
+      __asm__ volatile("ld 2,%0" : : "m"((_av)[0]));
 
 #define CALL_FN_W_v(lval, orig)                                   \
    do {                                                           \
