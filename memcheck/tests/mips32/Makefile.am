@@ -14,4 +14,8 @@ check_PROGRAMS = \
 	bad_sioc      \
 	fadvise64
 
+AM_CFLAGS    += @FLAG_M32@
+AM_CXXFLAGS  += @FLAG_M32@
+AM_CCASFLAGS += @FLAG_M32@
+
 fadvise64_CFLAGS = $(AM_CFLAGS) -Wno-uninitialized
