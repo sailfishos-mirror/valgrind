@@ -318,6 +318,7 @@ check_PROGRAMS = \
 	vgprintf_nvalgrind \
 	coolo_sigaction \
 	gxx304 \
+	check_process_vm_readv_writev \
 	process_vm_readv_writev \
 	sigprocmask \
 	socket_close \

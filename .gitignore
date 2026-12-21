@@ -1600,6 +1600,7 @@
 /none/tests/bug491394
 /none/tests/bug492678
 /none/tests/bug514094
+/none/tests/check_process_vm_readv_writev
 /none/tests/closeall
 /none/tests/coolo_sigaction
 /none/tests/coolo_strlen
