@@ -77,6 +77,17 @@
 #define EM_RISCV 243
 #endif
 
+/* The shell that the core runs a client with when the client does not
+   name an interpreter (see do_exec_shell_followup in m_ume/main.c). */
+#if defined(VGPV_arm_linux_android) \
+    || defined(VGPV_x86_linux_android) \
+    || defined(VGPV_mips32_linux_android) \
+    || defined(VGPV_arm64_linux_android)
+#define DEFAULT_SHELL "/system/bin/sh"
+#else
+#define DEFAULT_SHELL "/bin/sh"
+#endif
+
 /* Report fatal errors */
 __attribute__((noreturn))
 static void barf ( const char *format, ... )
@@ -173,14 +184,14 @@ static const char *select_platform(const char *clientname)
 
    n_bytes = read(fd, header.c, sizeof(header));
    close(fd);
-   if (n_bytes < 2) {
+   if (n_bytes < 0) {
       goto return_null;
    }
 
    VG_(debugLog)(2, "launcher", "read %ld bytes from '%s'\n",
                     (long int)n_bytes, client);
 
-   if (header.c[0] == '#' && header.c[1] == '!') {
+   if (n_bytes >= 2 && header.c[0] == '#' && header.c[1] == '!') {
       int i = 2;
 
       STATIC_ASSERT(VKI_BINPRM_BUF_SIZE < sizeof header);
@@ -200,14 +211,7 @@ static const char *select_platform(const char *clientname)
 
       if (header.c[i] == '\0') {
          // No interpreter was found; fall back to default shell
-#  if defined(VGPV_arm_linux_android) \
-      || defined(VGPV_x86_linux_android) \
-      || defined(VGPV_mips32_linux_android) \
-      || defined(VGPV_arm64_linux_android)
-         interp = "/system/bin/sh";
-#  else
-         interp = "/bin/sh";
-#  endif
+         interp = DEFAULT_SHELL;
       } else {
          while (header.c[i]) {
             if (header.c[i] == ' ' || header.c[i] == '\t') break;
@@ -334,6 +338,11 @@ static const char *select_platform(const char *clientname)
 #           endif
          }
       }
+   } else if (strcmp(client, DEFAULT_SHELL) != 0) {
+      /* Not a script or ELF, eg. an empty file: the core runs it with the
+         default shell, which can be for another platform than the default
+         one (eg. a 32-bit /bin/sh on a 64-bit host). */
+      platform = select_platform(DEFAULT_SHELL);
    }
 
    VG_(debugLog)(2, "launcher", "selected platform '%s'\n",
