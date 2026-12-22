@@ -754,7 +754,7 @@ static int sigterm = 0;
 static int sigpipe = 0;
 static int sighup = 0;
 #if defined(VGPV_arm_linux_android) || defined(VGPV_x86_linux_android) \
- || defined(VGPV_mips32_linux_android) || defined(VGPV_arm64_linux_android)
+ || defined(VGPV_arm64_linux_android)
 static int sigalrm = 0;
 #endif
 static int sigusr1_fd = -1;
@@ -783,8 +783,7 @@ void received_signal(int signum)
    } else if (signum == SIGALRM) {
 #if defined(VGPV_arm_linux_android) \
       || defined(VGPV_x86_linux_android) \
-         || defined(VGPV_mips32_linux_android) \
-         || defined(VGPV_arm64_linux_android)
+      || defined(VGPV_arm64_linux_android)
       sigalrm++;
       /* Android has no pthread_cancel. As it also does not have
          an invoker implementation, there is no need for cleanup action.

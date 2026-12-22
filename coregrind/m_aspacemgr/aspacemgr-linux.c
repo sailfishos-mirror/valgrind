@@ -280,7 +280,6 @@
    360KB. */
 #if defined(VGPV_arm_linux_android) \
     || defined(VGPV_x86_linux_android) \
-    || defined(VGPV_mips32_linux_android) \
     || defined(VGPV_arm64_linux_android)
 # define VG_N_SEGMENTS 5000
 #else

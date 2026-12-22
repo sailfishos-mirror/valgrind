@@ -19,12 +19,6 @@ arm:
 x86:
   Android 4.0.3 running on android x86 emulator.
 
-mips32:
-  Android 4.1.2 running on android mips emulator.
-  Android 4.2.2 running on android mips emulator.
-  Android 4.3   running on android mips emulator.
-  Android 4.0.4 running on BROADCOM bcm7425
-
 arm64:
   Android 4.5 (?) running on ARM Juno
 
@@ -36,7 +30,7 @@ Feedback is welcome.
 
 Toolchain:
 
-  For arm32, x86 and mips32 you need the android-ndk-r6 native
+  For arm32 and x86 you need the android-ndk-r6 native
     development kit.  r6b and r7 give a non-completely-working build;
     see http://code.google.com/p/android/issues/detail?id=23203
     For the android emulator, the versions needed and how to install
@@ -79,11 +73,6 @@ export AR=$NDKROOT/toolchains/x86-4.4.3/prebuilt/linux-x86/bin/i686-android-linu
 export LD=$NDKROOT/toolchains/x86-4.4.3/prebuilt/linux-x86/bin/i686-android-linux-ld
 export CC=$NDKROOT/toolchains/x86-4.4.3/prebuilt/linux-x86/bin/i686-android-linux-gcc
 
-# For MIPS32
-export AR=$NDKROOT/toolchains/mipsel-linux-android-4.8/prebuilt/linux-x86_64/bin/mipsel-linux-android-ar
-export LD=$NDKROOT/toolchains/mipsel-linux-android-4.8/prebuilt/linux-x86_64/bin/mipsel-linux-android-ld
-export CC=$NDKROOT/toolchains/mipsel-linux-android-4.8/prebuilt/linux-x86_64/bin/mipsel-linux-android-gcc
-
 # For ARM64 (AArch64)
 export AR=$NDKROOT/toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64/bin/aarch64-linux-android-ar 
 export LD=$NDKROOT/toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64/bin/aarch64-linux-android-ld
@@ -116,13 +105,6 @@ CPPFLAGS="--sysroot=$NDKROOT/platforms/android-9/arch-x86" \
    --host=i686-android-linux --target=i686-android-linux \
    --with-tmpdir=/sdcard
 
-# for MIPS32
-CPPFLAGS="--sysroot=$NDKROOT/platforms/android-18/arch-mips" \
-   CFLAGS="--sysroot=$NDKROOT/platforms/android-18/arch-mips" \
-   ./configure --prefix=/data/local/Inst \
-   --host=mipsel-linux-android --target=mipsel-linux-android \
-   --with-tmpdir=/sdcard
-
 # for ARM64 (AArch64)
 CPPFLAGS="--sysroot=$NDKROOT/platforms/android-21/arch-arm64" \
    CFLAGS="--sysroot=$NDKROOT/platforms/android-21/arch-arm64" \
@@ -141,10 +123,6 @@ CPPFLAGS="--sysroot=$NDKROOT/platforms/android-21/arch-arm64" \
 # For x86:
 #          Platform variant: android
 #     Primary -DVGPV string: -DVGPV_x86_linux_android=1
-#
-# For mips32:
-#          Platform variant: android
-#     Primary -DVGPV string: -DVGPV_mips32_linux_android=1
 #
 # For ARM64 (AArch64):
 #          Platform variant: android

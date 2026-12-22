@@ -81,7 +81,6 @@
    name an interpreter (see do_exec_shell_followup in m_ume/main.c). */
 #if defined(VGPV_arm_linux_android) \
     || defined(VGPV_x86_linux_android) \
-    || defined(VGPV_mips32_linux_android) \
     || defined(VGPV_arm64_linux_android)
 #define DEFAULT_SHELL "/system/bin/sh"
 #else
@@ -318,7 +317,6 @@ static const char *select_platform(const char *clientname)
          } else if (header.c[EI_DATA] == ELFDATA2MSB) {
 #           if !defined(VGPV_arm_linux_android) \
                && !defined(VGPV_x86_linux_android) \
-               && !defined(VGPV_mips32_linux_android) \
                && !defined(VGPV_arm64_linux_android)
             if (header.ehdr64.e_machine == EM_PPC64 &&
                 (header.ehdr64.e_ident[EI_OSABI] == ELFOSABI_SYSV ||

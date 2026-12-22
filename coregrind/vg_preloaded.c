@@ -79,7 +79,6 @@ void VG_NOTIFY_ON_LOAD(freeres)(Vg_FreeresToRun to_run)
 #  if !defined(__UCLIBC__) \
       && !defined(VGPV_arm_linux_android) \
       && !defined(VGPV_x86_linux_android) \
-      && !defined(VGPV_mips32_linux_android) \
       && !defined(VGPV_arm64_linux_android)
 
    /* g++ mangled __gnu_cxx::__freeres yields -> _ZN9__gnu_cxx9__freeresEv */
@@ -94,7 +93,6 @@ void VG_NOTIFY_ON_LOAD(freeres)(Vg_FreeresToRun to_run)
 #  if !defined(__UCLIBC__) && !defined(MUSL_LIBC) \
       && !defined(VGPV_arm_linux_android) \
       && !defined(VGPV_x86_linux_android) \
-      && !defined(VGPV_mips32_linux_android) \
       && !defined(VGPV_arm64_linux_android)
 
    extern void __libc_freeres(void) __attribute__((weak));
