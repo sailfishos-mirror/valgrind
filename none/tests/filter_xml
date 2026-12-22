@@ -2,6 +2,12 @@
 
 dir=`dirname $0`
 
+# vg_regtest passes $EXTRA_REGTEST_OPTS to every test, ahead of the
+# test's own options, and Valgrind lists them in <vargv>.
+perl -n -e 'BEGIN { $x{$_}++ foreach split(" ", $ENV{"EXTRA_REGTEST_OPTS"} || "") }
+            if (/^\s*<arg>(.*)<\/arg>$/ && $x{$1}) { $x{$1}--; next }
+            print' |
+
 # FreeBSD adds this one extra line
 # but after filter_xml_frames it will just be <path>...<\/path>
 # which matches other lines, so get rid of it while we can
