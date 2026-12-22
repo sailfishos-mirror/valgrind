@@ -518,6 +518,8 @@ static SyscallTableEntry syscall_main_table[] = {
    LINXY (__NR_recvfrom, sys_recvfrom),
    LINX_ (__NR_sendmsg, sys_sendmsg),
    LINXY (__NR_recvmsg, sys_recvmsg),
+   LINXY (__NR_sendmmsg, sys_sendmmsg),
+   LINXY (__NR_recvmmsg, sys_recvmmsg),
    LINX_ (__NR_shutdown, sys_shutdown),
    LINX_ (__NR_bind, sys_bind),
    LINX_ (__NR_listen, sys_listen),
