@@ -706,6 +706,7 @@ void getSyscallArgsFromGuestState ( /*OUT*/SyscallArgs*       canonical,
       canonical->arg4 = 0;
       canonical->arg5 = 0;
       canonical->arg6 = 0;
+      canonical->arg7 = 0;
       canonical->arg8 = 0;
    } else if (canonical->canonical_sysno != __NR_syscall) {
       canonical->arg1  = gst->guest_r4;    // a0
