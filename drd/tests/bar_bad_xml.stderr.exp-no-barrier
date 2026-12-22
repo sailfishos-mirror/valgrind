@@ -182,7 +182,6 @@ destroy a barrier that was never initialised
   </stack>
 </error>
 
-
 <status>
   <state>FINISHED</state>
   <time>...</time>
