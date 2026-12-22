@@ -1,11 +1,13 @@
 # connect gdb to Valgrind gdbserver:
 target remote | ./vgdb --wait=60 --vgdb-prefix=./vgdb-prefix-mcmain_pic
 echo vgdb launched process attached\n
-source mcmain_pic.heur
 monitor v.set vgdb-error 999999
 #
 # break
 break main_pic.c:12
+# Not before the break, which GDB 8.2 then fails: it searches below a
+# stripped ld.so for the start of the function at the entry point.
+source mcmain_pic.heur
 #
 continue
 # first break encountered.
