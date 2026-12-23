@@ -5034,12 +5034,15 @@ Bool dis_ARM64_load_store(/*MB_OUT*/DisResult* dres, UInt insn,
       }
    }
 
-   /* -------- LDP,STP (immediate, simm7) (INT REGS) -------- */
+   /* -------- LDP,STP,LDNP,STNP (immediate, simm7) (INT REGS) -------- */
    /* L==1 => mm==LD
       L==0 => mm==ST
       x==0 => 32 bit transfers, and zero extended loads
       x==1 => 64 bit transfers
       simm7 is scaled by the (single-register) transfer size
+
+      (at-EA, with nontemporal hint)
+      x0 101 0000 L imm7 Rt2 Rn Rt1  mmNP Rt1,Rt2, [Xn|SP, #imm]
 
       (at-Rn-then-Rn=EA)
       x0 101 0001 L imm7 Rt2 Rn Rt1  mmP Rt1,Rt2, [Xn|SP], #imm
@@ -5051,7 +5054,8 @@ Bool dis_ARM64_load_store(/*MB_OUT*/DisResult* dres, UInt insn,
       x0 101 0010 L imm7 Rt2 Rn Rt1  mmP Rt1,Rt2, [Xn|SP, #imm]
    */
    UInt insn_30_23 = INSN(30,23);
-   if (insn_30_23 == BITS8(0,1,0,1,0,0,0,1) 
+   if (insn_30_23 == BITS8(0,1,0,1,0,0,0,0)
+       || insn_30_23 == BITS8(0,1,0,1,0,0,0,1)
        || insn_30_23 == BITS8(0,1,0,1,0,0,1,1)
        || insn_30_23 == BITS8(0,1,0,1,0,0,1,0)) {
       UInt bL     = INSN(22,22);
@@ -5081,6 +5085,7 @@ Bool dis_ARM64_load_store(/*MB_OUT*/DisResult* dres, UInt insn,
                assign(tTA, mkexpr(tRN)); assign(tWA, mkexpr(tEA)); break;
             case BITS2(1,1):
                assign(tTA, mkexpr(tEA)); assign(tWA, mkexpr(tEA)); break;
+            case BITS2(0,0): /* fallthru */
             case BITS2(1,0):
                assign(tTA, mkexpr(tEA)); /* tWA is unused */ break;
             default:
@@ -5142,6 +5147,9 @@ Bool dis_ARM64_load_store(/*MB_OUT*/DisResult* dres, UInt insn,
                break;
             case BITS2(1,1):
                fmt_str = "%sp %s, %s, [%s, #%lld]! (at-EA-then-Rn=EA)\n";
+               break;
+            case BITS2(0,0):
+               fmt_str = "%snp %s, %s, [%s, #%lld] (at-EA)\n";
                break;
             case BITS2(1,0):
                fmt_str = "%sp %s, %s, [%s, #%lld] (at-Rn)\n";

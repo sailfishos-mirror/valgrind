@@ -1626,6 +1626,18 @@ MEM_TEST("ldpsw x13, x23, [x5], #-24",   0, 0);
 MEM_TEST("ldpsw x13, x23, [x5, #-40]!",  0, 0);
 MEM_TEST("ldpsw x13, x23, [x5, #-40]",   0, 0);
 
+////////////////////////////////////////////////////////////////
+printf("LDNP,STNP (immediate, simm7)\n");
+MEM_TEST("ldnp x13, x23, [x5, #-24]",    0, 0);
+MEM_TEST("ldnp x13, x23, [x5, #16]",     0, 0);
+MEM_TEST("stnp x13, x23, [x5, #-24]",    0, 0);
+MEM_TEST("stnp x13, x23, [x5, #16]",     0, 0);
+
+MEM_TEST("ldnp w13, w23, [x5, #-24]",    0, 0);
+MEM_TEST("ldnp w13, w23, [x5, #16]",     0, 0);
+MEM_TEST("stnp w13, w23, [x5, #-24]",    0, 0);
+MEM_TEST("stnp w13, w23, [x5, #16]",     0, 0);
+
 } /* end of test_memory2() */
 
 ////////////////////////////////////////////////////////////////
