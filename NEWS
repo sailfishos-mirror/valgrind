@@ -5,6 +5,9 @@ Branch 3.28.x
 
 The following bugs have been fixed or resolved on this branch.
 
+530351  Valgrind crashes in hidden calls on power10 pc-relative code
+
+
 To see details of a given bug, visit
   https://bugs.kde.org/show_bug.cgi?id=XXXXXX
 where XXXXXX is the bug number as listed above.
