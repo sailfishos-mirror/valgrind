@@ -146,7 +146,14 @@ static const char *select_arch(
 {
    uint8_t buf[4096];
    ssize_t bytes;
-   int fd = open(find_client(clientname), O_RDONLY);
+
+   VG_(debugLog)(2, "launcher", "selecting arch for '%s'\n", clientname);
+
+   if (strchr(clientname, '/') == NULL) {
+      clientname = find_client(clientname);
+   }
+
+   int fd = open(clientname, O_RDONLY);
    if (fd < 0) {
       barf("%s: %s", clientname, strerror(errno));
    }
