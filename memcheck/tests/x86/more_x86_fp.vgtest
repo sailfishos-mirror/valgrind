@@ -1,2 +1,3 @@
 vgopts: -q
+prereq: ! ../../../tests/os_test darwin
 prog: more_x86_fp
