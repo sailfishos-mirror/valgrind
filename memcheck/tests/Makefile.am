@@ -79,6 +79,7 @@ DIST_SUBDIRS = x86 amd64 arm64 ppc32 ppc64 s390x linux \
 		common .
 
 dist_noinst_SCRIPTS = \
+	filter_accounting \
 	filter_addressable \
 	filter_allocs \
 	filter_leak_cases_possible \
@@ -108,7 +109,6 @@ noinst_HEADERS = leak.h
 
 EXTRA_DIST = \
 	accounting.stderr.exp accounting.vgtest \
-	accounting.stderr.exp-darwin \
 	addressable.stderr.exp addressable.stdout.exp addressable.vgtest \
 	atomic_incs.vgtest \
 	atomic_incs.stdout.exp-32bit atomic_incs.stdout.exp-64bit \

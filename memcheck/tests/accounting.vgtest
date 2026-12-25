@@ -1,1 +1,2 @@
 prog: accounting
+stderr_filter: filter_accounting
