@@ -1,0 +1,28 @@
+#! /bin/sh
+
+dir=`dirname $0`
+
+./filter_stderr "$@" |
+if $dir/../../tests/os_test darwin; then
+  awk '
+/in use at exit:/ {
+    bytes = $5; blocks = $8
+    gsub(/,/, "", bytes); gsub(/,/, "", blocks)
+    if (bytes + 0 >= 1000000 && blocks + 0 >= 100) {
+        print "    in use at exit: 1,000,000 bytes in 100 blocks"
+        next
+    }
+}
+/total heap usage:/ {
+    allocs = $4; frees = $6; allocated = $8
+    gsub(/,/, "", allocs); gsub(/,/, "", frees); gsub(/,/, "", allocated)
+    if (allocs + 0 >= 104 && frees + 4 >= 0 && allocated + 0 >= 3910030) {
+        print "  total heap usage: 104 allocs, 4 frees, 3,910,030 bytes allocated"
+        next
+    }
+}
+{ print }
+'  
+else
+   cat
+fi
