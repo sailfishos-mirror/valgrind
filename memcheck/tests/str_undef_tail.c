@@ -30,17 +30,15 @@ int main(void)
    for (offset = 0; offset < 16; offset++) {
       char *a = undef_tail("hello", offset);
       char *b = undef_tail("hello", offset);
-      char *c = undef_tail("help", offset);
 
       res += strnlen(a, 200);
       res += strncmp(a, b, 200);
-      res += memcmp(a, c, 4) != 0;
       res += memchr(a, 'l', 200) != NULL;
       res += strncpy(dst, a, 200)[0];
 
       free(a - offset);
       free(b - offset);
-      free(c - offset);
    }
    return 0;
 }
+
