@@ -81,7 +81,7 @@ DIST_SUBDIRS = x86 amd64 arm64 ppc32 ppc64 s390x linux \
 dist_noinst_SCRIPTS = \
 	filter_accounting \
 	filter_addressable \
-	filter_filter_big_blocks \
+	filter_big_blocks \
 	filter_allocs \
 	filter_leak_cases_possible \
 	filter_leak_cpp_interior \
