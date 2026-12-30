@@ -832,7 +832,9 @@ Bool VG_(match_macho)(const void *hdr, SizeT len)
    // GrP fixme check more carefully for matching fat arch?
 
    return (len >= sizeof(*magic)  &&
-           (*magic == MAGIC  ||  *magic == VG_(ntohl)(FAT_MAGIC))) 
+           (*magic == MH_MAGIC ||
+            *magic == MH_MAGIC_64 ||
+            *magic == VG_(ntohl)(FAT_MAGIC)))
       ? True : False;
 }
 
