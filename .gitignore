@@ -2151,8 +2151,8 @@
 /none/tests/s390x/fixbr
 /none/tests/s390x/flogr
 /none/tests/s390x/fpconv
-/none/tests/s390x/fpexp
-/none/tests/s390x/fpexp_warn
+/none/tests/s390x/fpext
+/none/tests/s390x/fpext_warn
 /none/tests/s390x/icm
 /none/tests/s390x/insert
 /none/tests/s390x/insert_EI
