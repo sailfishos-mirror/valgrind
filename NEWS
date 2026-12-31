@@ -34,11 +34,17 @@ version 13 Sonoma (amd64 only).
 235681  helgrind incorrectly flags valid pthread_cond_wait usage
         as recursive lock of non-recursive mutex
 380202  Assertion failure for cache line size on aarch64 (cls == 32)
+383811  Support macOS High Sierra (10.13)
 398569  invalid reads reported in libarmmem memcmp when using strings
+399584  Support macOS Mojave (10.14)
+412745  Support macOS Catalina (10.15)
 508932  mips: Fix IROps implementation
 512666  macOS Helgrind/DRD issues
 513218  arm64: Support integer LDNP and STNP
 513353  DHAT: add an ignore-fn option (like massif)
+513533  Support macOS 11.0 (Big Sur)
+513636  Support macOS 12.0 (Monterey)
+513844  Support macOS 13.0 (Ventura)
 523067  Valgrind dsymutil Command Injection via Crafted Library Path
 523068  Valgrind PDB File Search Command Injection via Crafted PE Path
 527435  Add "target valgrind" wrapper
