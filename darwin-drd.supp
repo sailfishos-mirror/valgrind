@@ -307,6 +307,23 @@
    fun:_objc_flush_caches
 }
 
+{
+   OSX1013:notify-fork-child-mutex-reinit
+   drd:MutexErr
+   fun:pthread_mutex_init_intercept
+   fun:pthread_mutex_init
+   fun:_notify_init_globals
+   fun:_notify_fork_child
+}
+
+{
+   OSX1013:objc-atfork-child-rwlock
+   drd:RwlockErr
+   fun:pthread_rwlock_*
+   ...
+   fun:xpc_atfork_child
+}
+
 # DRD suppressions for Darwin 18 / macOS 10.14 Mohave
 
 {

@@ -408,7 +408,23 @@ void DRD_(rwlock_post_rdlock)(const Addr rwlock, const RwLockT rwlock_type,
    if (! p || ! took_lock)
       return;
 
+#if defined(VGO_darwin) && (DARWIN_VERS <= DARWIN_10_13)
+   /*
+    * macOS 10.13, after a fork the state of rwlocks
+    * no longer matches our shadow counters.
+    */
+   if (DRD_(rwlock_is_wrlocked)(p)) {
+      if (DRD_(s_trace_rwlock))
+         DRD_(trace_msg)("[%u] rdlock reset counts 0x%lc",
+                      DRD_(thread_get_running_tid)(), rwlock);
+      VG_(OSetGen_ResetIter)(p->thread_info);
+      for ( ; (q = VG_(OSetGen_Next)(p->thread_info)) != 0; ) {
+         q->writer_nesting_count = 0;
+      }
+   }
+#else
    tl_assert(! DRD_(rwlock_is_wrlocked)(p));
+#endif
 
    q = DRD_(lookup_or_insert_node)(p->thread_info, drd_tid);
    if (++q->reader_nesting_count == 1)
@@ -476,7 +492,20 @@ void DRD_(rwlock_post_wrlock)(const Addr rwlock, const RwLockT rwlock_type,
 
    q = DRD_(lookup_or_insert_node)(p->thread_info,
                                    DRD_(thread_get_running_tid)());
+#if defined(VGO_darwin) && (DARWIN_VERS <= DARWIN_10_13)
+   /*
+    * See rwlock_post_rdlock comment
+    */
+   if (q->writer_nesting_count != 0 || q->reader_nesting_count != 0) {
+      if (DRD_(s_trace_rwlock))
+         DRD_(trace_msg)("[%u] wrlock reset counts 0x%lx",
+                         DRD_(thread_get_running_tid)(), rwlock);
+      q->writer_nesting_count = 0;
+      q->reader_nesting_count = 0;
+   }
+#else
    tl_assert(q->writer_nesting_count == 0);
+#endif
    q->writer_nesting_count++;
    tl_assert(q->writer_nesting_count == 1);
    DRD_(thread_new_segment)(drd_tid);
