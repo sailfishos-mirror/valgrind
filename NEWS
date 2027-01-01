@@ -27,6 +27,15 @@ version 13 Ventura (amd64 only).
 
 * ==================== TOOL CHANGES ===================
 
+* Massif has new options --alloc-fns-file and --ignore-fns.file.
+  These both take a filename as an argument. The file should contain
+  a list of function names. Such files can be used in place of
+  multiple --alloc-fn and --ignore-fn arguments. This can simplify
+  specifing alloc/ignore functions over multiple invocations of Massif.
+
+* DHAT has new --ignore--fn and --ignore-fns-file options. Thes behave
+  in the same way as the Massif options with the same names.
+
 * ==================== FIXED BUGS =====================
 
 199681  none/tests/async-sigs fails on OS X
