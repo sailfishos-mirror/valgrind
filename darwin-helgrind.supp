@@ -318,3 +318,10 @@
    fun:os_log_pack_send
 }
 
+{
+   macOS1300:ccrng_crypto_generate
+   Helgrind:Race
+   fun:ccrng_crypto_generate
+   fun:generate
+   fun:_GLOBAL__sub_I_GlobalObjects.cpp
+}
