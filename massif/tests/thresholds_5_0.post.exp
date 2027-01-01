@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------
 Command:            ./thresholds
-Massif arguments:   --stacks=no --time-unit=B --heap-admin=0 --threshold=5 --massif-out-file=massif.out --alloc-fn=_xpc_malloc --alloc-fn=strdup --alloc-fn=_xpc_calloc
+Massif arguments:   --stacks=no --time-unit=B --heap-admin=0 --threshold=5 --massif-out-file=massif.out --ignore-fns-file=non_darwin_ignore.fns --ignore-fns-file=darwin_ignore.fns --alloc-fns-file=darwin_alloc.fns
 ms_print arguments: massif.out --threshold=0
 --------------------------------------------------------------------------------
 

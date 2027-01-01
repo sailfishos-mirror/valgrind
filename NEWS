@@ -38,6 +38,7 @@ version 13 Ventura (amd64 only).
 398569  invalid reads reported in libarmmem memcmp when using strings
 399584  Support macOS Mojave (10.14)
 412745  Support macOS Catalina (10.15)
+422679  Support suppression file for --alloc-fn arguments to massif
 508932  mips: Fix IROps implementation
 512666  macOS Helgrind/DRD issues
 513218  arm64: Support integer LDNP and STNP

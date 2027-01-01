@@ -1,0 +1,3 @@
+_xpc_malloc
+strdup
+_xpc_calloc

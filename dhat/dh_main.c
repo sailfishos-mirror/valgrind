@@ -112,10 +112,11 @@ static Bool dh_process_cmd_line_option(const HChar* arg)
 static void dh_print_usage(void)
 {
    VG_(printf)(
-"    --dhat-out-file=<file>          output file name [dhat.out.%%p]\n"
-"    --mode=heap|copy|ad-hoc         profiling mode\n"
-"    --ignore-fn=<name>              ignore heap allocations within <name> [empty]\n"
-"    --ignore-fns-file=<filename>    ignore heap allocations contained in <filename> [empty]\n"
+"    --dhat-out-file=<file>        output file name [dhat.out.%%p]\n"
+"    --mode=heap|copy|ad-hoc       profiling mode\n"
+"    --ignore-fn=<name>            ignore heap allocations within <name> [empty]\n"
+"    --ignore-fns-file=<filename>  ignore heap allocations within functions\n"
+"                                  listed in <filename> [empty]\n"
    );
 }
 

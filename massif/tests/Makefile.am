@@ -1,7 +1,7 @@
 
 include $(top_srcdir)/Makefile.tool-tests.am
 
-dist_noinst_SCRIPTS = filter_stderr filter_verbose filter_new_aligned filter_ignore_fn
+dist_noinst_SCRIPTS = filter_stderr filter_verbose filter_new_aligned
 
 EXTRA_DIST = \
 	alloc-fns-A.post.exp alloc-fns-A.stderr.exp alloc-fns-A.vgtest \
@@ -53,7 +53,8 @@ EXTRA_DIST = \
 	thresholds_10_10.post.exp \
 	thresholds_10_10.stderr.exp thresholds_10_10.vgtest \
 	zero1.post.exp zero1.stderr.exp zero1.vgtest \
-	zero2.post.exp zero2.stderr.exp zero2.vgtest
+	zero2.post.exp zero2.stderr.exp zero2.vgtest \
+	darwin_alloc.fns darwin_ignore.fns non_darwin_ignore.fns
 
 check_PROGRAMS = \
 	alloc-fns \

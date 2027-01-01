@@ -790,6 +790,21 @@ various places online.
       </listitem>
   </varlistentry>
 
+  <varlistentry id="opt.alloc-fns-file" xreflabel="--alloc-fns-file">
+    <term>
+      <option><![CDATA[--alloc-fns-file=<filename> ]]></option>
+    </term>
+    <listitem>
+      <para>This option is a generalisation of <option>--alloc-fn</option>
+      that allows multiple alloc functions to be specified in a single file.
+      Functions are specified one per line. Blank lines and lines starting with
+      <literal>#</literal> are ignored. This option can
+      be specified multiple times on the command line, to name multiple
+      files.
+      </para>
+    </listitem>
+  </varlistentry>
+
   <varlistentry id="opt.ignore-fn" xreflabel="--ignore-fn">
     <term>
       <option><![CDATA[--ignore-fn=<name> ]]></option>
@@ -815,6 +830,21 @@ various places online.
       for <option>--alloc-fn</option> above.
       </para>
       </listitem>
+  </varlistentry>
+
+  <varlistentry id="opt.ignore-fns-file" xreflabel="--ignore-fns-file">
+    <term>
+      <option><![CDATA[--ignore-fns-file=<filename> ]]></option>
+    </term>
+    <listitem>
+      <para>This option is a generalisation of <option>--ignore-fn</option>
+      that allows multiple ignored functions to be specified in a single file.
+      Functions are specified one per line. Blank lines and lines starting with
+      <literal>#</literal> are ignored. This option can
+      be specified multiple times on the command line, to name multiple
+      files.
+      </para>
+    </listitem>
   </varlistentry>
 
   <varlistentry id="opt.threshold" xreflabel="--threshold">
