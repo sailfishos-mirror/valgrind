@@ -424,10 +424,15 @@ static Bool ms_process_cmd_line_option(const HChar* arg)
    else if VG_STR_CLO(arg, "--alloc-fn",        tmp_str) {
       VG_(addToXA)(alloc_fns, &tmp_str);
    }
+   else if (VG_STR_CLO(arg, "--alloc-fns-file", tmp_str)) {
+      VG_(load_tool_function_list)(tmp_str, alloc_fns, "Massif alloc function file");
+   }
    else if VG_STR_CLO(arg, "--ignore-fn",       tmp_str) {
       VG_(addToXA)(ignore_fns, &tmp_str);
    }
-
+   else if (VG_STR_CLO(arg, "--ignore-fns-file", tmp_str)) {
+      VG_(load_tool_function_list)(tmp_str, ignore_fns, "Massif ignore function file");
+   }
    else if VG_DBL_CLO(arg, "--threshold",  clo_threshold) {
       if (clo_threshold < 0 || clo_threshold > 100) {
          VG_(fmsg_bad_option)(arg,
@@ -456,21 +461,25 @@ static Bool ms_process_cmd_line_option(const HChar* arg)
 static void ms_print_usage(void)
 {
    VG_(printf)(
-"    --heap=no|yes             profile heap blocks [yes]\n"
-"    --heap-admin=<size>       average admin bytes per heap block;\n"
-"                               ignored if --heap=no [8]\n"
-"    --stacks=no|yes           profile stack(s) [no]\n"
-"    --pages-as-heap=no|yes    profile memory at the page level [no]\n"
-"    --depth=<number>          depth of contexts [30]\n"
-"    --alloc-fn=<name>         specify <name> as an alloc function [empty]\n"
-"    --ignore-fn=<name>        ignore heap allocations within <name> [empty]\n"
-"    --threshold=<m.n>         significance threshold, as a percentage [1.0]\n"
-"    --peak-inaccuracy=<m.n>   maximum peak inaccuracy, as a percentage [1.0]\n"
-"    --time-unit=i|ms|B        time unit: instructions executed, milliseconds\n"
-"                              or heap bytes alloc'd/dealloc'd [i]\n"
-"    --detailed-freq=<N>       every Nth snapshot should be detailed [10]\n"
-"    --max-snapshots=<N>       maximum number of snapshots recorded [100]\n"
-"    --massif-out-file=<file>  output file name [massif.out.%%p]\n"
+"    --heap=no|yes                 profile heap blocks [yes]\n"
+"    --heap-admin=<size>           average admin bytes per heap block;\n"
+"                                  ignored if --heap=no [8]\n"
+"    --stacks=no|yes               profile stack(s) [no]\n"
+"    --pages-as-heap=no|yes        profile memory at the page level [no]\n"
+"    --depth=<number>              depth of contexts [30]\n"
+"    --alloc-fn=<name>             specify <name> as an alloc function [empty]\n"
+"    --alloc-fns-file=<filename>   specify functions in <filename>\n"
+"                                  as alloc function [empty]\n"
+"    --ignore-fn=<name>            ignore heap allocations within <name> [empty]\n"
+"    --ignore-fns-file=<filename>  ignore heap allocation functions\n"
+"                                  contained in <filename> [empty]\n"
+"    --threshold=<m.n>             significance threshold, as a percentage [1.0]\n"
+"    --peak-inaccuracy=<m.n>       maximum peak inaccuracy, as a percentage [1.0]\n"
+"    --time-unit=i|ms|B            time unit: instructions executed, milliseconds\n"
+"                                  or heap bytes alloc'd/dealloc'd [i]\n"
+"    --detailed-freq=<N>           every Nth snapshot should be detailed [10]\n"
+"    --max-snapshots=<N>           maximum number of snapshots recorded [100]\n"
+"    --massif-out-file=<file>      output file name [massif.out.%%p]\n"
    );
 }
 

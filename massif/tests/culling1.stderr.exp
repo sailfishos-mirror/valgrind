@@ -16,7 +16,6 @@ Massif:   operator new(unsigned, std::align_val_t)
 Massif:   operator new[](unsigned, std::align_val_t)
 Massif:   operator new(unsigned, std::align_val_t, std::nothrow_t const&)
 Massif:   operator new[](unsigned, std::align_val_t, std::nothrow_t const&)
-Massif:   _xpc_malloc
 Massif:   strdup
 Massif:   _xpc_calloc
 Massif: ignore-fns:
@@ -24,53 +23,54 @@ Massif:   0: __part_load_locale
 Massif:   1: __time_load_locale
 Massif:   2: dwarf2_unwind_dyld_add_image_hook
 Massif:   3: get_or_create_key_element
-Massif:   4: _xpc_dictionary_insert
-Massif:   5: map_images_nolock
-Massif:   6: allocBuckets(void*, unsigned int)
-Massif:   7: realizeClass(objc_class*)
-Massif:   8: _NXHashRehashToCapacity
-Massif:   9: NXCreateHashTableFromZone
-Massif:   10: NXCreateMapTableFromZone
-Massif:   11: NXHashInsert
-Massif:   12: add_class_to_loadable_list
-Massif:   13: class_createInstance
-Massif:   14: xpc_string_create
-Massif:   15: xpc_array_create
-Massif:   16: _NXMapRehash(_NXMapTable*)
-Massif:   17: arc4_init
-Massif:   18: realizeClassWithoutSwift(objc_class*)
-Massif:   19: objc_class::setHasCustomRR(bool)
-Massif:   20: _objc_flush_caches
-Massif:   21: remapClass(objc_class*)
-Massif:   22: isEqualPrototype(void const*, void const*, void const*)
-Massif:   23: TimeLogger::log(char const*)
-Massif:   24: freeBuckets(NXHashTable*, int)
-Massif:   25: NXHashGet
-Massif:   26: call_load_methods
-Massif:   27: objc_msgLookup
-Massif:   28: _objc_init
-Massif:   29: objc::DenseMap<char const*, objc::detail::DenseSetEmpty, objc::DenseMapValueInfo<objc::detail::DenseSetEmpty>, objc::DenseMapInfo<char const*>, objc::detail::DenseSetPair<char const*> >::grow(unsigned int)
-Massif:   30: realizeClassWithoutSwift(objc_class*, objc_class*)
-Massif:   31: schedule_class_load(objc_class*)
-Massif:   32: objc::SafeRanges::add(unsigned long, unsigned long)
-Massif:   33: getProtocol(char const*)
-Massif:   34: class_setWeakIvarLayout
-Massif:   35: NXMapRemove
-Massif:   36: int sliceRequiresGC<Arch32>(Arch32::mh_t, FileSlice)
-Massif:   37: _mapStrIsEqual(_NXMapTable*, void const*, void const*)
-Massif:   38: _NXMapMember(_NXMapTable*, void const*, void**)
-Massif:   39: NXMapInsert
-Massif:   40: objc::DenseMap<objc_class*, objc_class*, objc::DenseMapValueInfo<objc_class*>, objc::DenseMapInfo<objc_class*>, objc::detail::DenseMapPair<objc_class*, objc_class*> >::grow(unsigned int)
-Massif:   41: object_setClass
-Massif:   42: objc_msgSend_stret
-Massif:   43: protocols()
-Massif:   44: copySwiftV1MangledName(char const*, bool)
-Massif:   45: _getObjc2ProtocolList(header_info const*, unsigned long*)
-Massif:   46: _xpc_alloc
-Massif:   47: _xpc_strdup
-Massif:   48: _vasprintf
-Massif:   49: _fetchInitializingClassList(bool)
-Massif:   50: cache_t::allocateBuckets(unsigned int)
+Massif:   4: _xpc_malloc
+Massif:   5: _xpc_dictionary_insert
+Massif:   6: map_images_nolock
+Massif:   7: allocBuckets(void*, unsigned int)
+Massif:   8: realizeClass(objc_class*)
+Massif:   9: _NXHashRehashToCapacity
+Massif:   10: NXCreateHashTableFromZone
+Massif:   11: NXCreateMapTableFromZone
+Massif:   12: NXHashInsert
+Massif:   13: add_class_to_loadable_list
+Massif:   14: class_createInstance
+Massif:   15: xpc_string_create
+Massif:   16: xpc_array_create
+Massif:   17: _NXMapRehash(_NXMapTable*)
+Massif:   18: arc4_init
+Massif:   19: realizeClassWithoutSwift(objc_class*)
+Massif:   20: objc_class::setHasCustomRR(bool)
+Massif:   21: _objc_flush_caches
+Massif:   22: remapClass(objc_class*)
+Massif:   23: isEqualPrototype(void const*, void const*, void const*)
+Massif:   24: TimeLogger::log(char const*)
+Massif:   25: freeBuckets(NXHashTable*, int)
+Massif:   26: NXHashGet
+Massif:   27: call_load_methods
+Massif:   28: objc_msgLookup
+Massif:   29: _objc_init
+Massif:   30: objc::DenseMap<char const*, objc::detail::DenseSetEmpty, objc::DenseMapValueInfo<objc::detail::DenseSetEmpty>, objc::DenseMapInfo<char const*>, objc::detail::DenseSetPair<char const*> >::grow(unsigned int)
+Massif:   31: realizeClassWithoutSwift(objc_class*, objc_class*)
+Massif:   32: schedule_class_load(objc_class*)
+Massif:   33: objc::SafeRanges::add(unsigned long, unsigned long)
+Massif:   34: getProtocol(char const*)
+Massif:   35: class_setWeakIvarLayout
+Massif:   36: NXMapRemove
+Massif:   37: int sliceRequiresGC<Arch32>(Arch32::mh_t, FileSlice)
+Massif:   38: _mapStrIsEqual(_NXMapTable*, void const*, void const*)
+Massif:   39: NXMapMember(_NXMapTable*, void const*, void**)
+Massif:   40: NXMapInsert
+Massif:   41: objc::DenseMap<objc_class*, objc_class*, objc::DenseMapValueInfo<objc_class*>, objc::DenseMapInfo<objc_class*>, objc::detail::DenseMapPair<objc_class*, objc_class*> >::grow(unsigned int)
+Massif:   42: object_setClass
+Massif:   43: objc_msgSend_stret
+Massif:   44: protocols()
+Massif:   45: copySwiftV1MangledName(char const*, bool)
+Massif:   46: _getObjc2ProtocolList(header_info const*, unsigned long*)
+Massif:   47: _xpc_alloc
+Massif:   48: _xpc_strdup
+Massif:   49: _vasprintf
+Massif:   50: _fetchInitializingClassList(bool)
+Massif:   51: cache_t::allocateBuckets(unsigned int)
 Massif: startup S.  0 (t:0, hp:0, ex:0, st:0)
 Massif:   alloc S.  1 (t:32, hp:16, ex:16, st:0)
 Massif:   alloc S.  2 (t:64, hp:32, ex:32, st:0)
